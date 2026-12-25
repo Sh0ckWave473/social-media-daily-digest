@@ -1,0 +1,32 @@
+# Dependencies are restored from package-lock.json with `npm ci`.
+node_modules/
+
+# Generated Next.js output and production builds.
+**/.next/
+**/out/
+**/build/
+
+# Local deployment and test output.
+**/.vercel/
+**/coverage/
+
+# Local environment settings and credentials. Keep .env.example tracked as a
+# safe template with placeholder values only.
+**/.env*
+!**/.env.example
+*.pem
+
+# Logs and operating system files.
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Generated TypeScript and Next.js type files.
+*.tsbuildinfo
+**/next-env.d.ts
+
+# Keep package manifests and lockfiles, source, documentation, configuration,
+# and web/AGENTS.md tracked. AGENTS.md contains contributor instructions.
