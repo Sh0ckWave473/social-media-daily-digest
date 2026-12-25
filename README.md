@@ -12,6 +12,8 @@ See the [web app setup guide](./web/README.md) for workstation prerequisites, cl
 
 Use a short-lived branch for each change. The examples below use PowerShell and assume the remote is named `origin` and the default branch is `main`.
 
+The `web-build` GitHub Actions check in [`.github/workflows/web-build.yml`](./.github/workflows/web-build.yml) installs the app dependencies and runs its production build on pull requests targeting `main` and pushes to `main`.
+
 ### Start a change
 
 Update local `main`, then create a feature branch from it:
@@ -66,3 +68,7 @@ git branch -d feature/short-description
 ```
 
 If GitHub has not deleted the remote feature branch automatically, delete it there or run `git push origin --delete feature/short-description`. Use `git branch -d` for local cleanup; it refuses to delete a branch Git does not recognize as merged.
+
+### Protect `main` on GitHub
+
+In the repository on GitHub, open **Settings → Rules → Rulesets** (or **Settings → Branches** for a classic branch protection rule) and create a rule targeting `main`. Require a pull request before merging, require the `web-build` status check to pass, and block force pushes and branch deletion. A pull request rule prevents ordinary direct pushes to `main`; optionally prevent administrators from bypassing the rule if you want that restriction to apply to them too. GitHub must see a `web-build` run at least once before it can be selected as a required check.
